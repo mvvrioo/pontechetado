@@ -34,7 +34,7 @@ Roles: socio (gratis o Premium), entrenador, administrador del gimnasio y supera
 - **App (frontend):** Flutter, lenguaje Dart.
 - **API (backend):** PHP 8 con una API REST que responde JSON, sobre Apache.
 - **Base de datos:** MySQL 8.
-- **Entorno:** XAMPP para desarrollo local, o Docker (ver [`Docker/README_DOCKER.md`](Docker/README_DOCKER.md)).
+- **Entorno:** XAMPP para desarrollo local, o Docker (ver [`Instalacion_Docker/README_DOCKER.md`](Instalacion_Docker/README_DOCKER.md)).
 
 ## Estructura del repositorio
 
@@ -46,7 +46,7 @@ Roles: socio (gratis o Premium), entrenador, administrador del gimnasio y supera
 | `app/` | Aplicación Flutter (`lib/screens`, `lib/widgets`, `lib/services`, `lib/models.dart`) |
 | `backend/` | API REST en PHP (`api/` con los endpoints, `config/` con la conexión y funciones compartidas, `pruebas/`) |
 | `base_de_datos/` | `instalacion_completa.sql` (crea todo), `datos_demo.sql` (cuentas de demostración) y `actualizaciones/` (scripts que se usaron durante el desarrollo) |
-| `Docker/` | Instalación con un clic: `INSTALAR.bat`, `APAGAR.bat`, `docker-compose.yml` y su guía |
+| `Instalacion_Docker/` | Instalación con un clic: `INSTALAR.bat`, `APAGAR.bat`, `docker-compose.yml` y su guía |
 | `Videos/` | Video de demostración de la aplicación |
 
 ## Cómo instalar
@@ -56,10 +56,10 @@ Hay dos formas. La más simple es la primera.
 ### Opción 1 (recomendada): Docker, con un clic
 
 1. Instalar **Docker Desktop** (https://www.docker.com/products/docker-desktop/) y abrirlo.
-2. Hacer doble clic en **`Docker/INSTALAR.bat`**.
+2. Hacer doble clic en **`Instalacion_Docker/INSTALAR.bat`**.
 3. Se abre la app en **http://localhost:8081**. La primera vez tarda unos minutos.
 
-Para apagarla: doble clic en `Docker/APAGAR.bat`. Más detalles en [`Docker/README_DOCKER.md`](Docker/README_DOCKER.md).
+Para apagarla: doble clic en `Instalacion_Docker/APAGAR.bat`. Más detalles en [`Instalacion_Docker/README_DOCKER.md`](Instalacion_Docker/README_DOCKER.md).
 
 ### Opción 2: XAMPP (paso a paso)
 
