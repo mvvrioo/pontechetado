@@ -1,5 +1,7 @@
 # PonteChetado
 
+**Nombre del proyecto:** PonteChetado
+
 ## Descripción
 PonteChetado es una aplicación móvil enfocada en la gestión y gamificación del entrenamiento físico.
 
@@ -9,15 +11,7 @@ PonteChetado es una aplicación móvil enfocada en la gestión y gamificación d
 
 **Qué problema resuelve:** mejora la retención y la fidelización de los socios, le da una imagen más premium al gimnasio y alivia la carga de los entrenadores gracias al chatbot y a las solicitudes de ayuda desde la app.
 
-## Pruébala en línea
-
-La app está publicada en Hostinger (servidor PHP y base de datos MySQL incluidos):
-
-**https://stormy-mediumturquoise-pelican-37.hostingersite.com**
-
-Se puede abrir en el computador o en el celular. En iPhone, desde Safari: botón Compartir → "Agregar a pantalla de inicio", y queda instalada con su ícono. Para entrar, usa las [cuentas de demostración](#cuentas-de-demostración).
-
-## Funcionalidades
+### Funcionalidades
 
 | Épica | Qué incluye |
 |---|---|
@@ -30,26 +24,22 @@ Se puede abrir en el computador o en el celular. En iPhone, desde Safari: botón
 
 Roles: socio (gratis o Premium), entrenador, administrador del gimnasio y superadmin (equipo PonteChetado).
 
+### Pruébala en línea
+
+La app está publicada en Hostinger (servidor PHP y base de datos MySQL incluidos):
+
+**https://stormy-mediumturquoise-pelican-37.hostingersite.com**
+
+Se puede abrir en el computador o en el celular. En iPhone, desde Safari: botón Compartir → "Agregar a pantalla de inicio", y queda instalada con su ícono. Para entrar, usa las [cuentas de demostración](#cuentas-de-demostración).
+
 ## Tecnologías utilizadas
 - **App (frontend):** Flutter, lenguaje Dart.
 - **API (backend):** PHP 8 con una API REST que responde JSON, sobre Apache.
 - **Base de datos:** MySQL 8.
+- **Cloud:** Hostinger (hosting con PHP y MySQL), donde está publicada la versión web.
 - **Entorno:** XAMPP para desarrollo local, o Docker (ver [`Instalacion_Docker/README_DOCKER.md`](Instalacion_Docker/README_DOCKER.md)).
 
-## Estructura del repositorio
-
-| Carpeta | Contenido |
-|---|---|
-| `Fase 1/` | Evidencias de la Fase 1 (grupales e individuales) |
-| `Fase 2/` | Evidencias de la Fase 2: `Evidencias Proyecto` (Product Vision, Product Backlog, Definition of Done, Documento de Diseño, Plan y Resultados de Pruebas), `Evidencias Grupales` e `Evidencias Individules` |
-| `Fase 3/` | Evidencias de la Fase 3: `Evidencias Grupales` (presentación final del proyecto) y `Evidencias Individuales` (diario de reflexión Fase 3) |
-| `app/` | Aplicación Flutter (`lib/screens`, `lib/widgets`, `lib/services`, `lib/models.dart`) |
-| `backend/` | API REST en PHP (`api/` con los endpoints, `config/` con la conexión y funciones compartidas, `pruebas/`) |
-| `base_de_datos/` | `instalacion_completa.sql` (crea todo), `datos_demo.sql` (cuentas de demostración) y `actualizaciones/` (scripts que se usaron durante el desarrollo) |
-| `Instalacion_Docker/` | Instalación con un clic: `INSTALAR.bat`, `APAGAR.bat`, `docker-compose.yml` y su guía |
-| `Videos/` | Video de demostración de la aplicación |
-
-## Cómo instalar
+## Instrucciones para ejecutar el proyecto localmente
 
 Hay dos formas. La más simple es la primera.
 
@@ -82,7 +72,7 @@ Sirven en las dos opciones y en la versión publicada. Todas usan la contraseña
 | Socio Premium | usuario.demo@pontechetado.test |
 | Socio gratis | gratis.demo@pontechetado.test |
 
-## Pruebas
+### Pruebas
 
 | Tipo | Comando | Qué revisa |
 |---|---|---|
@@ -90,14 +80,21 @@ Sirven en las dos opciones y en la versión publicada. Todas usan la contraseña
 | App (25 pruebas) | `flutter test` dentro de `app/` | Modelos, formato de datos, roles, ranking, solicitudes de ayuda y rutinas básicas |
 | Código | `flutter analyze` dentro de `app/` | Errores y advertencias del código Dart |
 
-## Integrantes
-Mario Torres - Desarrollador Full-Stack / Jefe de Proyecto. Responsable de la arquitectura de la solución, el desarrollo frontend y backend y la gestión del proyecto.
+## Integrantes del equipo y roles
+| Integrante | Rol | Responsabilidades |
+|---|---|---|
+| Mario Torres | Jefe de Proyecto y Desarrollador Full-Stack | Arquitectura de la solución, desarrollo frontend (Flutter) y backend (PHP + MySQL), documentación y gestión del proyecto |
 
-## Metodología
+## Metodología de trabajo
 SCRUM: enfoque ágil iterativo e incremental. El proyecto se basa en un PMV y en Épicas estimadas con Poker Planning. El desarrollo se organiza en Sprints semanales para tener entregas funcionales y revisiones constantes.
 
-## Arquitectura
-El sistema usa una arquitectura cliente-servidor.
+## Arquitectura de la solución
+El sistema usa una arquitectura cliente-servidor de tres capas:
+
+```
+ [ App Flutter ]  --HTTP/JSON (token)-->  [ API REST en PHP ]  --SQL-->  [ MySQL ]
+  Android, iOS y web                        Apache / Hostinger           base pontechetado
+```
 
 - **Capa cliente:** la app Flutter se encarga de la interfaz, captura los datos del entrenamiento y dibuja el avatar.
 - **Capa servidor:** la API REST en PHP centraliza la lógica de negocio: valida las sesiones con tokens, calcula la XP y los niveles, genera las rutinas personalizadas, responde el chatbot, calcula el ranking y gestiona las solicitudes de ayuda.
@@ -106,3 +103,17 @@ El sistema usa una arquitectura cliente-servidor.
 Cálculos principales:
 - **XP de un día** = 2 XP por serie (máximo 30 series) + 1 XP por cada 250 kg de volumen. Subir del nivel N al N+1 cuesta 100 + 50 × (N − 1) XP.
 - **Puntaje del ranking** = suma de la mejor marca estimada (1RM, fórmula de Epley) en press banca, sentadilla y peso muerto. Cuentan las series de 1 a 12 repeticiones.
+
+## Estructura del repositorio
+
+| Carpeta | Contenido |
+|---|---|
+| `Fase 1/` | Evidencias de la Fase 1 (grupales e individuales) |
+| `Fase 2/` | Evidencias de la Fase 2: `Evidencias Proyecto` (Product Vision, Product Backlog, Definition of Done, Documento de Diseño, Plan y Resultados de Pruebas), `Evidencias Grupales` e `Evidencias Individules` |
+| `Fase 3/` | Evidencias de la Fase 3: `Evidencias Grupales` (presentación final del proyecto) y `Evidencias Individuales` (diario de reflexión Fase 3) |
+| `app/` | Aplicación Flutter (`lib/screens`, `lib/widgets`, `lib/services`, `lib/models.dart`) |
+| `backend/` | API REST en PHP (`api/` con los endpoints, `config/` con la conexión y funciones compartidas, `pruebas/`) |
+| `base_de_datos/` | `instalacion_completa.sql` (crea todo), `datos_demo.sql` (cuentas de demostración) y `actualizaciones/` (scripts que se usaron durante el desarrollo) |
+| `Instalacion_Docker/` | Instalación con un clic: `INSTALAR.bat`, `APAGAR.bat`, `docker-compose.yml` y su guía |
+| `Videos/` | Video de demostración de la aplicación |
+| `.gitignore` | Evita que se suban a GitHub contraseñas (`db.php`, `.env`) y archivos locales |
