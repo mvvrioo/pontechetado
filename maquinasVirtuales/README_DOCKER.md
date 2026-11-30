@@ -14,18 +14,18 @@ un solo comando, sin instalar XAMPP ni configurar nada a mano.
 
 | Archivo | Para qué sirve |
 |---|---|
-| `Instalacion_Docker/docker-compose.yml` | Define los 3 servicios (`web`, `api` y `db`), sus puertos y cómo se conectan |
-| `app/Dockerfile` | Compila la app Flutter para web y la sirve con Nginx |
-| `backend/Dockerfile` | Receta de la imagen del backend: PHP + Apache + mysqli + mod_rewrite |
-| `Instalacion_Docker/.env` | Contraseña del MySQL de Docker (no se sube a GitHub) |
-| `base_de_datos/instalacion_completa.sql` | Tablas y catálogo que MySQL carga solo la primera vez |
-| `base_de_datos/datos_demo.sql` | Gimnasio y cuentas de demostración (también solo la primera vez) |
-| `backend/config/db.php` | Lee los datos de conexión desde variables de entorno (o usa los de XAMPP) |
+| `maquinasVirtuales/docker-compose.yml` | Define los 3 servicios (`web`, `api` y `db`), sus puertos y cómo se conectan |
+| `src/app/Dockerfile` | Compila la app Flutter para web y la sirve con Nginx |
+| `src/backend/Dockerfile` | Receta de la imagen del backend: PHP + Apache + mysqli + mod_rewrite |
+| `maquinasVirtuales/.env` | Contraseña del MySQL de Docker (no se sube a GitHub) |
+| `src/base_de_datos/instalacion_completa.sql` | Tablas y catálogo que MySQL carga solo la primera vez |
+| `src/base_de_datos/datos_demo.sql` | Gimnasio y cuentas de demostración (también solo la primera vez) |
+| `src/backend/config/db.php` | Lee los datos de conexión desde variables de entorno (o usa los de XAMPP) |
 
 ## Instalación con un clic
 
 1. Instalar **Docker Desktop** (https://www.docker.com/products/docker-desktop/) y abrirlo.
-2. Hacer doble clic en **`INSTALAR.bat`** (está en esta carpeta, `Instalacion_Docker`).
+2. Hacer doble clic en **`INSTALAR.bat`** (está en esta carpeta, `maquinasVirtuales`).
 
 El archivo crea la contraseña de la base de datos, construye la app, la API y la base
 de datos (con el catálogo y las cuentas demo) y abre la app en el navegador.
@@ -35,9 +35,9 @@ Para apagarlo: **`APAGAR.bat`**.
 
 
 1. Instalar **Docker Desktop** (https://www.docker.com/products/docker-desktop/) y abrirlo.
-2. Crear el archivo de contraseña: en `C:\proyectos\ponte_chetado\Instalacion_Docker` ejecutar `copy .env.example .env`
+2. Crear el archivo de contraseña: en `C:\proyectos\ponte_chetado\maquinasVirtuales` ejecutar `copy .env.example .env`
    (puedes cambiar la contraseña dentro de `.env`).
-3. En la terminal, dentro de `C:\proyectos\ponte_chetado\Instalacion_Docker`:
+3. En la terminal, dentro de `C:\proyectos\ponte_chetado\maquinasVirtuales`:
 
    ```
    docker compose up -d --build
@@ -59,7 +59,7 @@ Todas usan la contraseña **Chetado2026**:
 | Socio Premium | usuario.demo@pontechetado.test |
 | Socio gratis (sin gimnasio) | gratis.demo@pontechetado.test |
 
-Para usar la app de escritorio o el celular contra Docker, en `app/lib/config.dart`
+Para usar la app de escritorio o el celular contra Docker, en `src/app/lib/config.dart`
 poner `usarDocker = true` y correr `flutter run`.
 
 ## Comandos útiles
@@ -81,5 +81,5 @@ Para correr las pruebas de la API contra Docker (necesita PHP instalado, por eje
 ```
 set DB_PORT=3308
 set DB_PASSWORD=la_de_tu_.env
-C:\xampp\php\php.exe ..\backend\pruebas\probar_api.php http://localhost:8080/PonteChetado/api
+C:\xampp\php\php.exe ..\src\backend\pruebas\probar_api.php http://localhost:8080/PonteChetado/api
 ```

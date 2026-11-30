@@ -24,13 +24,13 @@ PonteChetado es una aplicación móvil enfocada en la gestión y gamificación d
 **Opción 1: Docker (con un clic)**
 1. Clonar el repositorio en tu máquina local.
 2. Instalar y abrir Docker Desktop.
-3. Hacer doble clic en `Instalacion_Docker/INSTALAR.bat`. La app se abre en http://localhost:8081 (la primera vez tarda unos minutos).
+3. Hacer doble clic en `maquinasVirtuales/INSTALAR.bat`. La app se abre en http://localhost:8081 (la primera vez tarda unos minutos).
 
 **Opción 2: XAMPP**
 1. Clonar el repositorio en tu máquina local.
-2. Configurar la base de datos: en MySQL Workbench ejecutar `base_de_datos/instalacion_completa.sql` y después `base_de_datos/datos_demo.sql`.
-3. Backend (PHP): copiar la carpeta `backend` dentro de `C:\xampp\htdocs` con el nombre `PonteChetado`, copiar `config/db.example.php` como `config/db.php` con la contraseña de MySQL y encender Apache.
-4. Frontend (Flutter): en la carpeta `app` descargar las dependencias con `flutter pub get` y correr la aplicación con `flutter run`, en un emulador, dispositivo físico o Chrome.
+2. Configurar la base de datos: en MySQL Workbench ejecutar `src/base_de_datos/instalacion_completa.sql` y después `src/base_de_datos/datos_demo.sql`.
+3. Backend (PHP): copiar la carpeta `src/backend` dentro de `C:\xampp\htdocs` con el nombre `PonteChetado`, copiar `config/db.example.php` como `config/db.php` con la contraseña de MySQL y encender Apache.
+4. Frontend (Flutter): en la carpeta `src/app` descargar las dependencias con `flutter pub get` y correr la aplicación con `flutter run`, en un emulador, dispositivo físico o Chrome.
 
 **Cuentas de prueba** (contraseña `Chetado2026`): superadmin.demo@pontechetado.test, admin.demo@pontechetado.test, entrenador.demo@pontechetado.test, usuario.demo@pontechetado.test (Premium) y gratis.demo@pontechetado.test.
 
