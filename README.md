@@ -41,7 +41,7 @@ PonteChetado es una aplicación móvil enfocada en la gestión y gamificación d
 Mario Torres - Desarrollador Full-Stack / Jefe de Proyecto. Responsable de la arquitectura de la solución, desarrollo de software frontend/backend y gestión del proyecto.
 
 ## Metodología de trabajo del equipo
-SCRUM: se trabaja mediante un enfoque ágil iterativo e incremental. El proyecto se basa en la definición de un PMV y la estructuración de Épicas estimadas con Poker Planning. El desarrollo está organizado en Sprints semanales para garantizar entregas funcionales y revisiones constantes.
+SCRUM
 
 ## Arquitectura de la solución
 El sistema opera bajo una arquitectura Cliente-Servidor (Full-Stack).
