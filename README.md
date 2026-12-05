@@ -26,6 +26,8 @@ El proyecto se ejecuta con Docker, con un clic:
    - Abrir Docker Desktop y esperar a que diga **Engine running**. Si aparece un aviso de WSL, ejecutar `wsl --update` en una terminal como administrador.
 3. Con Docker Desktop abierto, hacer doble clic en `maquinasVirtuales/INSTALAR.bat`. La app se abre en http://localhost:8081 (la primera vez necesita internet y tarda varios minutos, porque descarga y prepara todo).
 
+También se puede probar sin instalar nada en la versión publicada: https://stormy-mediumturquoise-pelican-37.hostingersite.com
+
 **Cuentas de prueba** (contraseña `Chetado2026`): superadmin.demo@pontechetado.test, admin.demo@pontechetado.test, entrenador.demo@pontechetado.test, usuario.demo@pontechetado.test (Premium) y gratis.demo@pontechetado.test.
 
 ## Integrantes del equipo con sus roles
