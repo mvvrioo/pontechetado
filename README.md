@@ -1,8 +1,5 @@
 # PonteChetado
 
-## Nombre del proyecto
-PonteChetado
-
 ## Descripción
 PonteChetado es una aplicación móvil enfocada en la gestión y gamificación del entrenamiento físico.
 
@@ -17,23 +14,17 @@ PonteChetado es una aplicación móvil enfocada en la gestión y gamificación d
 - **Frameworks:** Flutter para la app móvil (Android, iOS y web).
 - **Base de datos:** MySQL.
 - **Cloud:** Hostinger, donde está publicada la aplicación: https://stormy-mediumturquoise-pelican-37.hostingersite.com
-- **Herramientas:** XAMPP y Docker para levantar el proyecto en local, MySQL Workbench y GitHub.
+- **Herramientas:** Docker para levantar el proyecto en local, MySQL Workbench y GitHub.
 
 ## Instrucciones para ejecutar el proyecto localmente
 
-**Opción 1: Docker (con un clic)**
+El proyecto se ejecuta con Docker, con un clic:
 1. Clonar el repositorio en tu máquina local.
 2. Instalar Docker Desktop (es lo único que hay que instalar; Flutter, PHP y MySQL vienen incluidos):
    - Descargarlo desde la página oficial: https://www.docker.com/products/docker-desktop/ (botón **Download for Windows**).
    - Ejecutar el instalador dejando marcada la opción **Use WSL 2** y reiniciar el PC si lo pide.
    - Abrir Docker Desktop y esperar a que diga **Engine running**. Si aparece un aviso de WSL, ejecutar `wsl --update` en una terminal como administrador.
 3. Con Docker Desktop abierto, hacer doble clic en `maquinasVirtuales/INSTALAR.bat`. La app se abre en http://localhost:8081 (la primera vez necesita internet y tarda varios minutos, porque descarga y prepara todo).
-
-**Opción 2: XAMPP**
-1. Clonar el repositorio en tu máquina local.
-2. Configurar la base de datos: en MySQL Workbench ejecutar `src/base_de_datos/instalacion_completa.sql` y después `src/base_de_datos/datos_demo.sql`.
-3. Backend (PHP): copiar la carpeta `src/backend` dentro de `C:\xampp\htdocs` con el nombre `PonteChetado`, copiar `config/db.example.php` como `config/db.php` con la contraseña de MySQL y encender Apache.
-4. Frontend (Flutter): en la carpeta `src/app` descargar las dependencias con `flutter pub get` y correr la aplicación con `flutter run`, en un emulador, dispositivo físico o Chrome.
 
 **Cuentas de prueba** (contraseña `Chetado2026`): superadmin.demo@pontechetado.test, admin.demo@pontechetado.test, entrenador.demo@pontechetado.test, usuario.demo@pontechetado.test (Premium) y gratis.demo@pontechetado.test.
 
