@@ -21,7 +21,7 @@ PonteChetado es una aplicación móvil enfocada en la gestión y gamificación d
 El proyecto se ejecuta con Docker, con un clic:
 1. Clonar el repositorio en tu máquina local.
 2. Instalar Docker Desktop (es lo único que hay que instalar; Flutter, PHP y MySQL vienen incluidos):
-   - Descargarlo desde la página oficial: https://www.docker.com/products/docker-desktop/ (botón **Download for Windows**).
+   - Descargarlo desde la página oficial: https://www.docker.com/products/docker-desktop/ y elegir **Download for Windows – AMD64** (es la versión para computadores con procesador Intel o AMD, que son la gran mayoría). La versión ARM64 es solo para equipos con procesador Snapdragon/ARM.
    - Ejecutar el instalador dejando marcada la opción **Use WSL 2** y reiniciar el PC si lo pide.
    - Abrir Docker Desktop y esperar a que diga **Engine running**. Si aparece un aviso de WSL, ejecutar `wsl --update` en una terminal como administrador.
 3. Con Docker Desktop abierto, hacer doble clic en `maquinasVirtuales/INSTALAR.bat`. La app se abre en http://localhost:8081 (la primera vez necesita internet y tarda varios minutos, porque descarga y prepara todo).
