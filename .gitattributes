@@ -1,2 +1,0 @@
-# Los .bat de Windows se guardan tal cual (con saltos de linea CRLF)
-*.bat -text
